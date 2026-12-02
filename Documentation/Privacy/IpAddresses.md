@@ -59,6 +59,16 @@ lib.lux.settings {
 #        url = https://api.ipapi.com/api/{ip}?access_key=YOUR_ACCESS_KEY
 #      }
 #    }
+
+    # InternetData
+    # Company and city-level location with an API key (https://app.internetdata.io)
+    # Check website for gdpr information (https://internetdata.io/privacy)
+#    3 {
+#      class = In2code\Lux\Domain\Factory\Ipinformation\InternetData
+#      configuration {
+#        url = https://api.internetdata.io/{ip}?apikey=YOUR_API_KEY
+#      }
+#    }
   }
 }
 ```
