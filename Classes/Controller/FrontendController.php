@@ -77,6 +77,15 @@ class FrontendController extends AbstractFrontendController
         return $this->jsonResponse(json_encode(['error' => true, 'status' => 'disabled']));
     }
 
+    public function initializePageRequestAction(): void
+    {
+        $this->assertRequiredArguments(['identificator', 'arguments']);
+        $arguments = $this->request->getArgument('arguments');
+        if (is_array($arguments) === false || array_key_exists('referrer', $arguments) === false) {
+            $this->propagateClientError('Required argument "arguments[referrer]" is not set', 1796907457);
+        }
+    }
+
     public function pageRequestAction(string $identificator, array $arguments): ResponseInterface
     {
         try {
