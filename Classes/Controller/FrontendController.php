@@ -79,9 +79,7 @@ class FrontendController extends AbstractFrontendController
 
     public function initializePageRequestAction(): void
     {
-        $this->assertRequiredArguments(['identificator', 'arguments']);
-        $arguments = $this->request->getArgument('arguments');
-        if (is_array($arguments) === false || array_key_exists('referrer', $arguments) === false) {
+        if (array_key_exists('referrer', $this->request->getArgument('arguments')) === false) {
             $this->propagateClientError('Required argument "arguments[referrer]" is not set', 1796907457);
         }
     }
