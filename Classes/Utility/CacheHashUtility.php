@@ -18,7 +18,7 @@ class CacheHashUtility
         'tx_lux_email4link[href]',
         'tx_lux_email4link[text]',
         'tx_lux_email4link[title]',
-        'tx_lux_fe[arguments][abPageVisitIdentifier]',
+        'tx_lux_fe[arguments][abPageVisitReference]',
         'tx_lux_fe[arguments][abTestingPage]',
         'tx_lux_fe[arguments][currentUrl]',
         'tx_lux_fe[arguments][href]',
