@@ -146,6 +146,9 @@ plugin.tx_lux.settings {
   # cat=lux//0400; type=boolean; label= Activate field and form identification: (De)Activate identification by filling out web forms.
   fieldandformidentification = 1
 
+  # cat=lux//0410; type=options[root,current]; label= Field and form identification configuration source: Load the field and form mapping configuration (JavaScript) from the root page of the site (root - one cached file per site) or from the current page (current - one file per page; only needed if the mapping differs within a site or LUX is not included on the root page).
+  identificationConfigurationSource = root
+
   # cat=lux//0400; type=boolean; label= Disable for identified: Disable email4link lightbox in frontend if the visitor is already identified.
   disableEmail4DownloadForIdentifiedVisitors = 1
 
