@@ -122,10 +122,10 @@ lux.addFieldListeners();
 ```
 
 **Note:** The field and form mapping configuration is delivered to the browser as two small JavaScript files
-(`?type=1517985223` and `?type=1560095529`). By default, both are loaded from the root page of the current site, so
-TYPO3 renders and caches them only once per site instead of once per page. If your mapping differs within a site
-or LUX is not included on the root page, set the constant
-`plugin.tx_lux.settings.identificationConfigurationSource = current` to load them from the current page.
+(`?type=1517985223` and `?type=1560095529`). By default, both are loaded from the current page, so TYPO3 renders and
+caches them once per page. If the mapping is the same on all pages of a site and LUX is included on the root page, set
+the constant `plugin.tx_lux.settings.identificationConfigurationSource = root` to load them from the root page of the
+site. TYPO3 then renders and caches them only once per site.
 
 
 #### 2. FormFieldMapping
