@@ -34,6 +34,9 @@
 		"in2code/bing": "^1.1",
 		"jaybizzle/crawler-detect": "^v1.4.1"
 	},
+	"conflict": {
+		"in2code/luxenterprise": "<53.0.0"
+	},
 	"replace": {
 		"typo3-ter/lux": "self.version"
 	},
