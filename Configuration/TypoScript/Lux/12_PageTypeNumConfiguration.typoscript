@@ -154,7 +154,7 @@ page {
   1517985223 = TEXT
   1517985223 {
     typolink {
-      parameter.data = TSFE:id
+      parameter.data = site:rootPageId
       additionalParams = &type=1517985223
       returnLast = url
     }
@@ -166,7 +166,7 @@ page {
   1560095529 = TEXT
   1560095529 {
     typolink {
-      parameter.data = TSFE:id
+      parameter.data = site:rootPageId
       additionalParams = &type=1560095529
       returnLast = url
     }
