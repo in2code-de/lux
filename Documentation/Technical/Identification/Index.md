@@ -121,6 +121,11 @@ const lux = LuxSingleton.getInstance();
 lux.addFieldListeners();
 ```
 
+**Note:** The field and form mapping configuration is delivered to the browser as two small JavaScript files
+(`?type=1517985223` and `?type=1560095529`). Both are always loaded from the root page of the site, so TYPO3 renders
+and caches them only once per site and language. Because of this, LUX has to be included on the root page and the
+mapping configuration is taken from the TypoScript of the root page.
+
 
 #### 2. FormFieldMapping
 
