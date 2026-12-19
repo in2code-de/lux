@@ -3,44 +3,54 @@
 declare(strict_types=1);
 namespace In2code\Lux\Domain\Tracker;
 
-use In2code\Lux\Domain\Cache\RateLimiterCache;
 use In2code\Lux\Events\StopAnyProcessBeforePersistenceEvent;
 use In2code\Lux\Exception\RateLimitException;
 use In2code\Lux\Utility\ConfigurationUtility;
 use Psr\Log\LoggerInterface;
+use Symfony\Component\RateLimiter\RateLimiterFactory;
+use Symfony\Component\RateLimiter\Storage\StorageInterface;
 use TYPO3\CMS\Core\Configuration\Exception\ExtensionConfigurationExtensionNotConfiguredException;
 use TYPO3\CMS\Core\Configuration\Exception\ExtensionConfigurationPathDoesNotExistException;
 
 class RateLimiter
 {
-    protected RateLimiterCache $cache;
-    protected LoggerInterface $logger;
+    protected const LIMITER_ID = 'lux-tracking';
+    protected const LIMITER_POLICY = 'sliding_window';
+    protected const LIMITER_INTERVAL = '1 minute';
 
     public function __construct(
-        RateLimiterCache $cache,
-        LoggerInterface $logger
+        protected readonly StorageInterface $storage,
+        protected readonly LoggerInterface $logger
     ) {
-        $this->cache = $cache;
-        $this->logger = $logger;
     }
 
-    public function __invoke(StopAnyProcessBeforePersistenceEvent $event)
+    public function __invoke(StopAnyProcessBeforePersistenceEvent $event): void
     {
-        if ($this->isRateLimitingEnabled()) {
-            $fingerprint = $event->getFingerprint();
-            $fingerprintHash = $fingerprint->getValue();
-
-            if ($fingerprintHash !== '') {
-                $currentCount = $this->cache->incrementAndGet($fingerprintHash);
-                if ($currentCount > $this->getRateLimit()) {
-                    $this->logRateLimitExceeded($fingerprintHash, $currentCount, $this->getRateLimit());
-                    throw new RateLimitException(
-                        'Rate limit exceeded: ' . $currentCount . ' requests in last minute',
-                        1768214806
-                    );
-                }
+        $fingerprintHash = $event->getFingerprint()->getValue();
+        if ($this->isRateLimitingEnabled() && $fingerprintHash !== '') {
+            $limit = $this->getRateLimit();
+            if ($this->isRequestAccepted($fingerprintHash, $limit) === false) {
+                $this->logRateLimitExceeded($fingerprintHash, $limit);
+                throw new RateLimitException(
+                    'Rate limit exceeded: more than ' . $limit . ' requests in last minute',
+                    1768214806
+                );
             }
         }
+    }
+
+    protected function isRequestAccepted(string $fingerprintHash, int $limit): bool
+    {
+        $factory = new RateLimiterFactory(
+            [
+                'id' => self::LIMITER_ID,
+                'policy' => self::LIMITER_POLICY,
+                'limit' => $limit,
+                'interval' => self::LIMITER_INTERVAL,
+            ],
+            $this->storage
+        );
+        return $factory->create($fingerprintHash)->consume()->isAccepted();
     }
 
     protected function isRateLimitingEnabled(): bool
@@ -61,12 +71,11 @@ class RateLimiter
         }
     }
 
-    protected function logRateLimitExceeded(string $fingerprintHash, int $currentCount, int $limit): void
+    protected function logRateLimitExceeded(string $fingerprintHash, int $limit): void
     {
         if (ConfigurationUtility::isExceptionLoggingActivated()) {
             $this->logger->warning('Rate limit exceeded', [
                 'fingerprint' => $fingerprintHash,
-                'count' => $currentCount,
                 'limit' => $limit,
                 'component' => 'RateLimiter',
             ]);

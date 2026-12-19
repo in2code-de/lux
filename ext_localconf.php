@@ -2,7 +2,6 @@
 
 use In2code\Lux\Controller\FrontendController;
 use In2code\Lux\Domain\Cache\CacheLayer;
-use In2code\Lux\Domain\Cache\RateLimiterCache;
 use In2code\Lux\Domain\Service\Image\CompanyImageService;
 use In2code\Lux\Domain\Service\Image\VisitorImageService;
 use In2code\Lux\Utility\CacheHashUtility;
@@ -55,7 +54,6 @@ $cacheKeys = [
     VisitorImageService::CACHE_KEY,
     CompanyImageService::CACHE_KEY,
     CacheLayer::CACHE_KEY,
-    RateLimiterCache::CACHE_KEY,
 ];
 foreach ($cacheKeys as $cacheKey) {
     if (!isset($GLOBALS['TYPO3_CONF_VARS']['SYS']['caching']['cacheConfigurations'][$cacheKey])) {
