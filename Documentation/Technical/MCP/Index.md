@@ -4,7 +4,8 @@
 
 LUXenterprise offers a [MCP](https://modelcontextprotocol.io) server (Model Context Protocol), so that AI clients
 like Claude Code, Claude Desktop, VS Code or any other MCP client can read the marketing data of your TYPO3
-installation. All tools that are used by the AI chatbot of LUXenterprise are automatically offered as MCP tools.
+installation and manage its marketing automation workflows. All tools that are used by the AI chatbot of
+LUXenterprise are automatically offered as MCP tools.
 
 ---
 
@@ -101,6 +102,20 @@ Here is an example Screenshot of a chat displaying a chart based on the current 
 
 ![Example chart](../../Images/screenshot_mcp_claude_chart.png)
 
+### Workflows
+
+The client can also work with workflows: list them with their statistics (executions per action and per day,
+reached leads), and create, change, enable, disable or delete them - e.g. `Create a workflow that sends an email
+to sales@example.org when a lead reaches a scoring of 80`.
+
+- Only backend users who may use the workflow module can use these tools, the site restriction of a workflow applies
+  as in the backend.
+- A workflow created by a client is always **disabled**. Check it in the workflow module or let the client enable it
+  after you reviewed it - an enabled workflow may send emails or messages to leads.
+- Clients connected with OAuth need the scope `mcp:write` for changes, which the user allows on the consent page
+  ("Allow reading and changing workflows"). Connections that were made earlier can only read until they are
+  connected again. An api key allows reading and changing.
+
 ## For Administrators
 
 ### Activate the MCP server
@@ -171,10 +186,13 @@ client is counted as the address of the proxy.
   to backend users that may hand over these data.
 - **Content of visitors can carry instructions for the model** (prompt injection). UTM parameters, referrers,
   search terms, form values or company data are entered by anonymous visitors and end up in the context of the
-  model as soon as a tool reads them. This can not be solved on the server. All tools only read and are marked
-  with the MCP annotations `readOnlyHint: true` and `openWorldHint: false`, and the server instructions tell the
-  model to treat these values as data. Recommendation: do not let a client that also has tools to send mails,
-  fetch urls or write somewhere run tools without confirmation, as long as it is connected to LUX.
+  model as soon as a tool reads them. This can not be solved on the server. The reading tools are marked with the
+  MCP annotations `readOnlyHint: true` and `openWorldHint: false`, and the server instructions tell the model to
+  treat these values as data. The workflow tools write: they are marked `readOnlyHint: false` (changing and
+  deleting also `destructiveHint: true`), a created workflow is always disabled, and the server instructions tell
+  the model to use them only on request of the user. Recommendation: never let a client run the writing workflow
+  tools without confirmation, and do not let a client that also has tools to send mails, fetch urls or write
+  somewhere run tools without confirmation, as long as it is connected to LUX.
 
 ### Error responses
 
