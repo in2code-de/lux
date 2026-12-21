@@ -76,3 +76,10 @@ lib.lux.settings.ipinformation.1 >
 ```
 
 **Note:** Take care that your lib.lux configuration is recognized by LUX (see FAQ section how to copy it to plugin.tx_lux_fe)
+
+#### Policy: new IP information services
+
+We do not add further third-party IP information services to the LUX core. The mechanism is open: any service can be
+added in a project with a small class extending `AbstractIpinformation` and a TypoScript block. Reasons: low added
+value (a few lines), no endorsement of single providers, and data protection obligations (DPA, third-country transfer)
+that are the responsibility of the site operator.
